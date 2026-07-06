@@ -1,0 +1,23 @@
+/* The content that scrolls up over the sticky cinematic hero. */
+.content {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #0a0705 0%, #0d0906 40%, #120c08 100%);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* subtle divider glow at the seam between hero and content */
+.content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 138, 61, 0.4),
+    transparent
+  );
+}

@@ -1,0 +1,44 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.4rem;
+}
+
+.col {
+  padding: 1.8rem 1.6rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.group {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 1.2rem;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.chip {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.3s var(--ease-cine), border-color 0.3s var(--ease-cine),
+    color 0.3s var(--ease-cine);
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  color: var(--accent-warm);
+  border-color: rgba(255, 178, 107, 0.45);
+}
