@@ -13,7 +13,7 @@ export default function Contact() {
     <section id="contact" ref={ref} className={`${common.section} ${styles.section}`}>
       <div
         className={common.glow}
-        style={{ width: 560, height: 560, background: "rgba(255,138,61,0.18)", top: "0", left: "50%", transform: "translateX(-50%)" }}
+        style={{ width: 560, height: 560, background: "var(--accent-2-glow)", top: "0", left: "50%", transform: "translateX(-50%)" }}
       />
       <div className={common.inner}>
         <div className={styles.cta}>
@@ -26,8 +26,8 @@ export default function Contact() {
             <em>worth remembering.</em>
           </h2>
           <p className={styles.lead} data-reveal>
-            Open to internships, research collaborations, and interesting
-            problems in ML, MLOps, and cloud security.
+            Open to AI/ML engineering roles, internships and collaborations in
+            RAG, LLM applications and medical-imaging AI.
           </p>
 
           <a
@@ -50,12 +50,11 @@ export default function Contact() {
               </a>
             </li>
             <li>
-              <a href={profile.leetcode} target="_blank" rel="noopener noreferrer">
-                LeetCode
-              </a>
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>Call</a>
             </li>
             <li>
-              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>Call</a>
+              {/* TODO: Add Srikanth_Reddy_Resume.pdf to the public directory. */}
+              <a href="/Srikanth_Reddy_Resume.pdf">Résumé</a>
             </li>
           </ul>
         </div>

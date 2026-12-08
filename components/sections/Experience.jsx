@@ -16,7 +16,7 @@ export default function Experience() {
             Experience
           </span>
           <h2 className={common.title} data-reveal>
-            Where research meets <em>the factory floor.</em>
+            Building experience in <em>Generative AI.</em>
           </h2>
         </div>
 
@@ -25,7 +25,9 @@ export default function Experience() {
             <article key={job.company} className={styles.item} data-reveal>
               <div className={styles.meta}>
                 <span className={styles.company}>{job.company}</span>
-                <span className={styles.location}>{job.location}</span>
+                {job.location && (
+                  <span className={styles.location}>{job.location}</span>
+                )}
                 <span className={styles.period}>{job.period}</span>
               </div>
               <div className={styles.body}>

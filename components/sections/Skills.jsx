@@ -9,17 +9,17 @@ export default function Skills() {
   const ref = useReveal({ stagger: 0.08 });
 
   return (
-    <section id="skills" ref={ref} className={common.section}>
+    <section id="skills" ref={ref} className={`${common.section} ${styles.section}`}>
       <div
         className={common.glow}
-        style={{ width: 420, height: 420, background: "rgba(110,168,255,0.12)", bottom: "-140px", right: "-100px" }}
+        style={{ width: 420, height: 420, background: "var(--accent-blue-glow)", bottom: "-140px", right: "-100px" }}
       />
       <div className={common.inner}>
-        <div className={common.head}>
+        <div className={`${common.head} ${styles.head}`}>
           <span className={common.kicker} data-reveal>
             Toolkit
           </span>
-          <h2 className={common.title} data-reveal>
+          <h2 className={`${common.title} ${styles.title}`} data-reveal>
             The stack behind <em>the work.</em>
           </h2>
         </div>

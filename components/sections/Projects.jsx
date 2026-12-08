@@ -16,7 +16,7 @@ export default function Projects() {
             Selected Work
           </span>
           <h2 className={common.title} data-reveal>
-            Systems that think, <em>secure, and scale.</em>
+            Models that learn, <em>apps that ship.</em>
           </h2>
         </div>
 
@@ -39,6 +39,18 @@ export default function Projects() {
                     {t}
                   </li>
                 ))}
+                {p.github && (
+                  <li>
+                    <a
+                      className={styles.tag}
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub ↗
+                    </a>
+                  </li>
+                )}
               </ul>
             </article>
           ))}

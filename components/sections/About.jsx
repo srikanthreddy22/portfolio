@@ -10,7 +10,7 @@ export default function About() {
 
   return (
     <section id="about" ref={ref} className={common.section}>
-      <div className={common.glow} style={{ width: 480, height: 480, background: "rgba(255,138,61,0.16)", top: "-120px", left: "-120px" }} />
+      <div className={common.glow} style={{ width: 480, height: 480, background: "var(--accent-glow)", top: "-120px", left: "-120px" }} />
       <div className={common.inner}>
         <div className={styles.grid}>
           <div className={styles.left}>

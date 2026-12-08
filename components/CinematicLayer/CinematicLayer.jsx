@@ -7,7 +7,7 @@ import * as THREE from "three";
  * CinematicLayer
  * A transparent, GPU-friendly bokeh/particle field rendered with Three.js.
  *
- * - Warm orange + white (+ a whisper of monitor-blue) glowing sprites
+ * - Teal, violet, soft-blue, and white glowing sprites
  * - Additive blending for a dreamy, luminous atmosphere
  * - Slow sine-wave floating motion
  * - Subtle mouse-parallax camera drift
@@ -56,6 +56,17 @@ export default function CinematicLayer({ className }) {
     camera.position.z = 18;
 
     // --- Soft radial sprite texture (drawn once on a canvas) ----------
+    const paletteStyles = getComputedStyle(document.documentElement);
+    const accent = paletteStyles.getPropertyValue("--accent").trim();
+    const accentRgb = paletteStyles.getPropertyValue("--accent-rgb").trim();
+    const accent2 = paletteStyles.getPropertyValue("--accent-2").trim();
+    const accent2Rgb = paletteStyles.getPropertyValue("--accent-2-rgb").trim();
+    const accentBlue = paletteStyles.getPropertyValue("--accent-blue").trim();
+    const accentBlueRgb = paletteStyles
+      .getPropertyValue("--accent-blue-rgb")
+      .trim();
+    const text = paletteStyles.getPropertyValue("--text").trim();
+
     const makeSprite = () => {
       const size = 128;
       const c = document.createElement("canvas");
@@ -69,10 +80,10 @@ export default function CinematicLayer({ className }) {
         size / 2,
         size / 2
       );
-      g.addColorStop(0.0, "rgba(255,255,255,1)");
-      g.addColorStop(0.2, "rgba(255,240,220,0.85)");
-      g.addColorStop(0.45, "rgba(255,180,110,0.35)");
-      g.addColorStop(1.0, "rgba(255,150,80,0)");
+      g.addColorStop(0.0, text);
+      g.addColorStop(0.2, `rgba(${accentRgb},0.8)`);
+      g.addColorStop(0.45, `rgba(${accent2Rgb},0.35)`);
+      g.addColorStop(1.0, `rgba(${accentBlueRgb},0)`);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, size, size);
       const tex = new THREE.CanvasTexture(c);
@@ -93,13 +104,12 @@ export default function CinematicLayer({ className }) {
     const base = new Float32Array(COUNT * 3); // origin positions
 
     const palette = [
-      new THREE.Color("#ff8a3d"), // warm orange
-      new THREE.Color("#ffb26b"), // amber
-      new THREE.Color("#fff3e6"), // warm white
-      new THREE.Color("#ffffff"), // white
-      new THREE.Color("#6ea8ff"), // whisper of monitor blue
+      new THREE.Color(accent),
+      new THREE.Color(accent2),
+      new THREE.Color(accentBlue),
+      new THREE.Color(text),
     ];
-    const weights = [0.32, 0.26, 0.22, 0.14, 0.06];
+    const weights = [0.36, 0.28, 0.2, 0.16];
 
     const pickColor = () => {
       let r = Math.random();
@@ -131,7 +141,7 @@ export default function CinematicLayer({ className }) {
 
       // depth-aware sizing — closer particles read as bigger, softer bokeh
       const depth = (z + SPREAD_Z / 2) / SPREAD_Z; // 0..1
-      sizes[i] = THREE.MathUtils.lerp(0.9, 4.6, Math.random() * depth + 0.15);
+      sizes[i] = THREE.MathUtils.lerp(0.75, 3.8, Math.random() * depth + 0.15);
 
       seed[i * 4] = Math.random() * Math.PI * 2; // phase X
       seed[i * 4 + 1] = Math.random() * Math.PI * 2; // phase Y
@@ -225,7 +235,7 @@ export default function CinematicLayer({ className }) {
       // fade the whole field in gently on first load
       if (fadeT < 1) {
         fadeT = Math.min(1, fadeT + 0.012);
-        material.uniforms.uOpacity.value = fadeT * 0.95;
+        material.uniforms.uOpacity.value = fadeT * 0.72;
       }
 
       if (!prefersReduced) {

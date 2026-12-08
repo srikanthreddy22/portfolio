@@ -23,7 +23,7 @@
   font-size: 0.74rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--accent-warm);
+  color: var(--accent-2);
   margin-bottom: 1.3rem;
 }
 
@@ -44,7 +44,7 @@
 
 .title em {
   font-style: normal;
-  background: linear-gradient(92deg, var(--accent) 0%, var(--accent-warm) 60%, #ffe0c2 100%);
+  background: linear-gradient(92deg, var(--accent) 0%, var(--accent-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

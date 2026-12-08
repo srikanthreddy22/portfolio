@@ -1,13 +1,22 @@
 :root {
-  --bg: #0a0705;
-  --bg-soft: #120c08;
-  --text: #f4efe9;
-  --text-dim: rgba(244, 239, 233, 0.62);
-  --accent: #ff8a3d;
-  --accent-warm: #ffb26b;
-  --accent-blue: #6ea8ff;
-  --glass: rgba(24, 18, 14, 0.34);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --bg: #070a12;
+  --bg-rgb: 7, 10, 18;
+  --bg-soft: #0c1220;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --muted-rgb: 148, 163, 184;
+  --text-dim: var(--muted);
+  --accent: #5eead4;
+  --accent-rgb: 94, 234, 212;
+  --accent-2: #a78bfa;
+  --accent-2-rgb: 167, 139, 250;
+  --accent-blue: #60a5fa;
+  --accent-blue-rgb: 96, 165, 250;
+  --accent-glow: rgba(var(--accent-rgb), 0.16);
+  --accent-2-glow: rgba(var(--accent-2-rgb), 0.16);
+  --accent-blue-glow: rgba(var(--accent-blue-rgb), 0.12);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(var(--muted-rgb), 0.18);
   --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -53,8 +62,8 @@ button {
 }
 
 ::selection {
-  background: rgba(255, 138, 61, 0.3);
-  color: #fff;
+  background: rgba(var(--accent-rgb), 0.3);
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useReveal } from "@/lib/useReveal";
-import { education } from "@/lib/content";
+import { certifications, education, positions } from "@/lib/content";
 import common from "./common.module.css";
 import styles from "./Education.module.css";
 
@@ -30,10 +30,39 @@ export default function Education() {
                   <span className={styles.period}>{e.period}</span>
                 </div>
                 <p className={styles.detail}>{e.detail}</p>
-                <span className={styles.place}>{e.place}</span>
+                {e.place && <span className={styles.place}>{e.place}</span>}
               </div>
             </article>
           ))}
+        </div>
+
+        <div className={styles.extras}>
+          <section className={styles.extraCard} data-reveal>
+            <h3 className={styles.extraTitle}>Certifications</h3>
+            <ul className={styles.extraList}>
+              {certifications.map((cert) => (
+                <li key={cert.name}>
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {cert.name}
+                  </a>
+                  <span>{cert.issuer}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.extraCard} data-reveal>
+            <h3 className={styles.extraTitle}>Positions of Responsibility</h3>
+            <ul className={styles.extraList}>
+              {positions.map((position) => (
+                <li key={position}>{position}</li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </section>

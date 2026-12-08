@@ -1,4 +1,4 @@
-# Sujith Reddy P — Cinematic Portfolio
+# Srikanth Reddy — Cinematic Portfolio
 
 A premium, Apple-level cinematic hero section built around an AI-generated
 talking-head video, with a Three.js bokeh particle atmosphere and GSAP entrance
@@ -7,7 +7,7 @@ choreography.
 ## Stack
 
 - **Next.js** (App Router) + **React 19**
-- **Three.js** — floating warm-orange/white bokeh field with additive blending,
+- **Three.js** — floating teal/violet/soft-blue/white bokeh field with additive blending,
   sine-wave float, mouse parallax, and full GPU-resource disposal
 - **GSAP** — masked name reveal + staggered content entrance
 - **CSS Modules** — glassmorphism controls, cinematic gradients, fully responsive
@@ -36,7 +36,7 @@ npm run build && npm start   # production
 - **Content** — edit the props passed to `<VideoIntro>` in [`app/page.js`](app/page.js).
 - **Video** — replace [`public/media/hero.mp4`](public/media/hero.mp4).
 - **Theme colors** — CSS variables in [`app/globals.css`](app/globals.css)
-  (`--accent`, `--accent-warm`, `--accent-blue`, `--bg`).
+  (`--accent`, `--accent-2`, `--accent-blue`, `--bg`).
 - **Particles** — tune `COUNT`, palette `weights`, and float speed in
   [`components/CinematicLayer/CinematicLayer.jsx`](components/CinematicLayer/CinematicLayer.jsx).
 
@@ -46,11 +46,11 @@ The page is a full one-page portfolio, all content sourced from the résumé in
 [`lib/content.js`](lib/content.js):
 
 1. **Hero** — cinematic video intro
-2. **About** — intro + animated stat cards (CGPA, projects, pipelines)
-3. **Experience** — Hyundai ML internship
-4. **Projects** — 7 glassmorphism cards (NHI security, GenAI/AWS, MLOps, rainfall, IoT, Java, PHP)
-5. **Skills** — grouped chips (Languages / ML & Data / Cloud & Tools / Core CS)
-6. **Education** — vertical timeline
+2. **About** — intro + animated stat cards (CGPA, projects, internship, languages)
+3. **Experience** — Generative AI internship
+4. **Projects** — 3 glassmorphism cards (medical imaging, RAG study platform, resume feedback)
+5. **Skills** — grouped chips (Languages / AI & ML / Generative AI / Web & Backend / Tools & Deployment)
+6. **Education** — vertical timeline, certifications, and positions of responsibility
 7. **Contact** — email CTA + social links + footer
 
 Each section reveals on scroll via GSAP **ScrollTrigger** (`lib/useReveal.js`),
@@ -58,7 +58,7 @@ and is fail-safe: if JS/motion is unavailable, content stays visible.
 
 ## Customize
 
-- **All text/data** — [`lib/content.js`](lib/content.js) (profile, about, experience, projects, skills, education).
+- **All text/data** — [`lib/content.js`](lib/content.js) (profile, about, experience, projects, skills, education, certifications, positions).
 - **Hero props** — `<VideoIntro>` in [`app/page.js`](app/page.js).
 - **Video** — replace [`public/media/hero.mp4`](public/media/hero.mp4).
 - **Theme colors** — CSS variables in [`app/globals.css`](app/globals.css).

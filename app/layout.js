@@ -1,20 +1,21 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Sujith Reddy P — AI / ML Engineer",
+  title: "Srikanth Reddy — AI / ML Engineer",
   description:
-    "Cinematic portfolio of Sujith Reddy P — Machine Learning Engineer & Full-Stack Developer building intelligent, secure, cloud-native systems.",
-  metadataBase: new URL("https://sujithreddy.dev"),
+    "Portfolio of Srikanth Reddy, building RAG pipelines, LLM-powered apps, medical-imaging deep learning models and full-stack applications.",
+  // TODO: Set this to the real domain before deployment.
+  metadataBase: new URL("https://srikanthreddy.dev"),
   openGraph: {
-    title: "Sujith Reddy P — AI / ML Engineer",
+    title: "Srikanth Reddy — AI / ML Engineer",
     description:
-      "Machine Learning Engineer & Full-Stack Developer building intelligent, secure, cloud-native systems.",
+      "Building RAG pipelines, LLM-powered apps, medical-imaging deep learning models and full-stack applications.",
     type: "website",
   },
 };
 
 export const viewport = {
-  themeColor: "#0a0705",
+  themeColor: "#070a12",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

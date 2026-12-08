@@ -10,8 +10,8 @@
   gap: clamp(1.5rem, 4vw, 3rem);
   padding: 2rem 2rem 2.1rem;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-left: 2px solid var(--accent);
 }
 
@@ -37,7 +37,7 @@
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-warm);
+  color: var(--accent-2);
 }
 
 .role {

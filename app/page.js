@@ -5,18 +5,18 @@ import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
-import { profile, about } from "@/lib/content";
+import { profile } from "@/lib/content";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <main>
       <VideoIntro
-        tagline="AI · Machine Learning · Cloud"
-        firstName="Sujith"
+        tagline="AI · Machine Learning · Generative AI"
+        firstName="Srikanth"
         lastName="Reddy"
-        role="Machine Learning Engineer & Full-Stack Developer"
-        subtitle={about.lead}
+        role="AI/ML Engineer & Full-Stack Developer"
+        subtitle="Building RAG pipelines, LLM-powered apps and medical-imaging AI."
         linkedin={profile.linkedin}
         github={profile.github}
         email={profile.email}

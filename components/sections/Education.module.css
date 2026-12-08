@@ -13,7 +13,7 @@
   background: linear-gradient(
     180deg,
     var(--accent) 0%,
-    rgba(255, 138, 61, 0.2) 100%
+    rgba(var(--accent-rgb), 0.2) 100%
   );
 }
 
@@ -34,20 +34,20 @@
   height: 11px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.15);
 }
 
 .card {
   padding: 1.4rem 1.6rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   transition: border-color 0.4s var(--ease-cine), transform 0.4s var(--ease-cine);
 }
 
 .card:hover {
   transform: translateX(4px);
-  border-color: rgba(255, 178, 107, 0.35);
+  border-color: rgba(var(--accent-rgb), 0.45);
 }
 
 .row {
@@ -68,7 +68,7 @@
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-warm);
+  color: var(--accent-2);
   white-space: nowrap;
 }
 
@@ -82,5 +82,61 @@
   display: block;
   margin-top: 0.3rem;
   font-size: 0.83rem;
-  color: rgba(244, 239, 233, 0.4);
+  color: rgba(var(--muted-rgb), 0.72);
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.extraCard {
+  padding: 1.4rem 1.6rem;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.extraTitle {
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.extraList {
+  display: grid;
+  gap: 0.85rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.extraList li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.extraList a {
+  color: var(--text);
+  transition: color 0.3s var(--ease-cine);
+}
+
+.extraList a:hover {
+  color: var(--accent);
+}
+
+.extraList span {
+  color: rgba(var(--muted-rgb), 0.72);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .extras {
+    grid-template-columns: 1fr;
+  }
 }

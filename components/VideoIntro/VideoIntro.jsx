@@ -26,14 +26,20 @@ export default function VideoIntro({
   const [isMuted, setIsMuted] = useState(true);
   const [showHint, setShowHint] = useState(true);
   const [ready, setReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [loopFading, setLoopFading] = useState(false);
 
   // --- Keep the ambient background video in sync with the foreground ---
   const syncBg = () => {
     const fg = fgVideoRef.current;
     const bg = bgVideoRef.current;
-    if (!fg || !bg) return;
-    if (Math.abs(bg.currentTime - fg.currentTime) > 0.25) {
+    if (!fg) return;
+    if (bg && Math.abs(bg.currentTime - fg.currentTime) > 0.25) {
       bg.currentTime = fg.currentTime;
+    }
+    if (isMuted && Number.isFinite(fg.duration)) {
+      if (fg.duration - fg.currentTime <= 0.25) setLoopFading(true);
+      else if (fg.currentTime <= 0.2) setLoopFading(false);
     }
   };
 
@@ -157,6 +163,7 @@ export default function VideoIntro({
     const nextMuted = !fg.muted;
     fg.muted = nextMuted;
     setIsMuted(nextMuted);
+    setLoopFading(false);
     setShowHint(false);
     if (!nextMuted) {
       // Unmuting (this click is the required user gesture): play the clip
@@ -175,6 +182,7 @@ export default function VideoIntro({
     if (!fg) return;
     fg.muted = true;
     setIsMuted(true);
+    setLoopFading(false);
     fg.currentTime = 0;
     fg.play().catch(() => {});
     bg?.play().catch(() => {});
@@ -196,8 +204,8 @@ export default function VideoIntro({
         {/* Ambient blurred background video */}
         <video
           ref={bgVideoRef}
-          className={styles.bgVideo}
-          src="/media/hero.mp4"
+          className={`${styles.bgVideo} ${videoFailed ? styles.videoUnavailable : ""} ${loopFading ? styles.loopFading : ""}`}
+          src="/media/portfolio_video.mp4"
           muted
           loop
           playsInline
@@ -207,18 +215,22 @@ export default function VideoIntro({
         />
 
         {/* Foreground hero video */}
-        <div className={styles.fgWrap}>
+        <div
+          className={`${styles.fgWrap} ${videoFailed ? styles.videoUnavailable : ""} ${loopFading ? styles.loopFading : ""}`}
+        >
           <video
             ref={fgVideoRef}
             className={styles.fgVideo}
-            src="/media/hero.mp4"
+            src="/media/portfolio_video.mp4"
             autoPlay
             muted
             loop={isMuted}
             playsInline
             preload="auto"
+            onLoadedData={() => setVideoFailed(false)}
             onTimeUpdate={syncBg}
             onEnded={handleEnded}
+            onError={() => setVideoFailed(true)}
           />
         </div>
 
