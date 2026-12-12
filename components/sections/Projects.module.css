@@ -14,8 +14,10 @@
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(10px);
   overflow: hidden;
-  transition: transform 0.45s var(--ease-cine),
-    border-color 0.45s var(--ease-cine), box-shadow 0.45s var(--ease-cine);
+  transition:
+    transform 0.45s var(--ease-cine),
+    border-color 0.45s var(--ease-cine),
+    box-shadow 0.45s var(--ease-cine);
 }
 
 .card::before {

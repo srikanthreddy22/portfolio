@@ -3,6 +3,15 @@
   border-top: 1px solid rgba(var(--muted-rgb), 0.14);
 }
 
+.glow {
+  width: 560px;
+  height: 560px;
+  background: var(--accent-2-glow);
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .cta {
   max-width: 720px;
   margin: 0 auto;
@@ -52,7 +61,9 @@
   );
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   backdrop-filter: blur(10px);
-  transition: transform 0.4s var(--ease-cine), box-shadow 0.4s var(--ease-cine),
+  transition:
+    transform 0.4s var(--ease-cine),
+    box-shadow 0.4s var(--ease-cine),
     border-color 0.4s var(--ease-cine);
 }
 

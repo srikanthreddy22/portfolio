@@ -8,6 +8,14 @@ export const profile = {
   github: "https://github.com/srikanthreddy22",
 };
 
+export const hero = {
+  tagline: "AI · Machine Learning · Generative AI",
+  firstName: "Srikanth",
+  lastName: "Reddy",
+  role: "AI/ML Engineer & Full-Stack Developer",
+  subtitle: "Building RAG pipelines, LLM-powered apps and medical-imaging AI.",
+};
+
 export const about = {
   lead: "Final-year B.Tech Computer Science student at Kalasalingam Academy of Research and Education (CGPA 9.06) who builds RAG pipelines, LLM-powered apps and deep-learning models for medical imaging.",
   body: "I focus on AI/ML engineering and full-stack development: taking an idea from data and model to a deployed web app. I am seeking an AI/ML Engineer role to build and deploy intelligent systems that solve real-world problems.",
@@ -47,7 +55,7 @@ export const projects = [
       "RAG",
       "Supabase",
     ],
-    // TODO: add repo link
+    // TODO: Add repository URL
     github: "",
   },
   {
@@ -67,7 +75,7 @@ export const projects = [
       "MySQL",
       "PyMuPDF",
     ],
-    // TODO: add repo link
+    // TODO: Add repository URL
     github: "",
   },
   {

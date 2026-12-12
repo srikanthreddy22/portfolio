@@ -1,44 +1,41 @@
-"use client";
+import Section from "@/components/ui/Section";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { skills } from "@/constants/portfolio";
 
-import { useReveal } from "@/lib/useReveal";
-import { skills } from "@/lib/content";
-import common from "./common.module.css";
 import styles from "./Skills.module.css";
 
+const SKILLS_REVEAL = { stagger: 0.08 };
+
 export default function Skills() {
-  const ref = useReveal({ stagger: 0.08 });
-
   return (
-    <section id="skills" ref={ref} className={`${common.section} ${styles.section}`}>
-      <div
-        className={common.glow}
-        style={{ width: 420, height: 420, background: "var(--accent-blue-glow)", bottom: "-140px", right: "-100px" }}
-      />
-      <div className={common.inner}>
-        <div className={`${common.head} ${styles.head}`}>
-          <span className={common.kicker} data-reveal>
-            Toolkit
-          </span>
-          <h2 className={`${common.title} ${styles.title}`} data-reveal>
-            The stack behind <em>the work.</em>
-          </h2>
-        </div>
+    <Section
+      id="skills"
+      className={styles.section}
+      glowClassName={styles.glow}
+      revealOptions={SKILLS_REVEAL}
+    >
+      <SectionHeader
+        kicker="Toolkit"
+        className={styles.head}
+        titleClassName={styles.title}
+      >
+        The stack behind <em>the work.</em>
+      </SectionHeader>
 
-        <div className={styles.grid}>
-          {skills.map((cat) => (
-            <div key={cat.group} className={styles.col} data-reveal>
-              <h3 className={styles.group}>{cat.group}</h3>
-              <ul className={styles.items}>
-                {cat.items.map((item) => (
-                  <li key={item} className={styles.chip}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div className={styles.grid}>
+        {skills.map((category) => (
+          <div key={category.group} className={styles.col} data-reveal>
+            <h3 className={styles.group}>{category.group}</h3>
+            <ul className={styles.items}>
+              {category.items.map((item) => (
+                <li key={item} className={styles.chip}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

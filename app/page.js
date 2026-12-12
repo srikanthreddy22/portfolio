@@ -1,22 +1,19 @@
-import VideoIntro from "@/components/VideoIntro/VideoIntro";
+import VideoIntro from "@/components/hero/VideoIntro";
 import About from "@/components/sections/About";
+import Contact from "@/components/sections/Contact";
+import Education from "@/components/sections/Education";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
-import Education from "@/components/sections/Education";
-import Contact from "@/components/sections/Contact";
-import { profile } from "@/lib/content";
+import { hero, profile } from "@/constants/portfolio";
+
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <main>
       <VideoIntro
-        tagline="AI · Machine Learning · Generative AI"
-        firstName="Srikanth"
-        lastName="Reddy"
-        role="AI/ML Engineer & Full-Stack Developer"
-        subtitle="Building RAG pipelines, LLM-powered apps and medical-imaging AI."
+        {...hero}
         linkedin={profile.linkedin}
         github={profile.github}
         email={profile.email}

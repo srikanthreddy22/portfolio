@@ -1,43 +1,37 @@
-"use client";
+import Section from "@/components/ui/Section";
+import sectionStyles from "@/components/ui/Section.module.css";
+import { about } from "@/constants/portfolio";
 
-import { useReveal } from "@/lib/useReveal";
-import { about } from "@/lib/content";
-import common from "./common.module.css";
 import styles from "./About.module.css";
 
 export default function About() {
-  const ref = useReveal();
-
   return (
-    <section id="about" ref={ref} className={common.section}>
-      <div className={common.glow} style={{ width: 480, height: 480, background: "var(--accent-glow)", top: "-120px", left: "-120px" }} />
-      <div className={common.inner}>
-        <div className={styles.grid}>
-          <div className={styles.left}>
-            <span className={common.kicker} data-reveal>
-              About
-            </span>
-            <h2 className={common.title} data-reveal>
-              Engineering <em>intelligent</em> systems, end to end.
-            </h2>
-            <p className={common.lead} data-reveal>
-              {about.lead}
-            </p>
-            <p className={styles.body} data-reveal>
-              {about.body}
-            </p>
-          </div>
+    <Section id="about" glowClassName={styles.glow}>
+      <div className={styles.grid}>
+        <div className={styles.left}>
+          <span className={sectionStyles.kicker} data-reveal>
+            About
+          </span>
+          <h2 className={sectionStyles.title} data-reveal>
+            Engineering <em>intelligent</em> systems, end to end.
+          </h2>
+          <p className={sectionStyles.lead} data-reveal>
+            {about.lead}
+          </p>
+          <p className={styles.body} data-reveal>
+            {about.body}
+          </p>
+        </div>
 
-          <div className={styles.stats}>
-            {about.stats.map((s) => (
-              <div key={s.label} className={styles.stat} data-reveal>
-                <span className={styles.statValue}>{s.value}</span>
-                <span className={styles.statLabel}>{s.label}</span>
-              </div>
-            ))}
-          </div>
+        <div className={styles.stats}>
+          {about.stats.map((stat) => (
+            <div key={stat.label} className={styles.stat} data-reveal>
+              <span className={styles.statValue}>{stat.value}</span>
+              <span className={styles.statLabel}>{stat.label}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

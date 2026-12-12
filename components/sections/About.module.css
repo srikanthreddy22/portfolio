@@ -1,3 +1,11 @@
+.glow {
+  width: 480px;
+  height: 480px;
+  background: var(--accent-glow);
+  top: -120px;
+  left: -120px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -25,7 +33,9 @@
   background: var(--glass);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(8px);
-  transition: transform 0.4s var(--ease-cine), border-color 0.4s var(--ease-cine);
+  transition:
+    transform 0.4s var(--ease-cine),
+    border-color 0.4s var(--ease-cine);
 }
 
 .stat:hover {

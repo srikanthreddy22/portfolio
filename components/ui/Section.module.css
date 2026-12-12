@@ -58,7 +58,7 @@
   color: var(--text-dim);
 }
 
-/* soft ambient glow shared by sections */
+/* Soft ambient glow shared by sections */
 .glow {
   position: absolute;
   border-radius: 50%;
