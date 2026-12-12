@@ -53,7 +53,9 @@ export default function Contact() {
             <a href={phoneHref}>Call</a>
           </li>
           <li>
-            <a href={assetPath(DOCUMENT_ASSETS.resume)}>Résumé</a>
+            <ExternalLink href={assetPath(DOCUMENT_ASSETS.resume)}>
+              Résumé
+            </ExternalLink>
           </li>
         </ul>
       </div>
