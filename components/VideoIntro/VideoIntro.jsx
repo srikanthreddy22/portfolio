@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import CinematicLayer from "@/components/CinematicLayer/CinematicLayer";
+import { assetPath } from "@/lib/assetPath";
 import styles from "./VideoIntro.module.css";
 
 const HINT_TIMEOUT = 6000;
@@ -205,7 +206,7 @@ export default function VideoIntro({
         <video
           ref={bgVideoRef}
           className={`${styles.bgVideo} ${videoFailed ? styles.videoUnavailable : ""} ${loopFading ? styles.loopFading : ""}`}
-          src="/media/portfolio_video.mp4"
+          src={assetPath("/media/hero.mp4")}
           muted
           loop
           playsInline
@@ -221,7 +222,7 @@ export default function VideoIntro({
           <video
             ref={fgVideoRef}
             className={styles.fgVideo}
-            src="/media/portfolio_video.mp4"
+            src={assetPath("/media/hero.mp4")}
             autoPlay
             muted
             loop={isMuted}

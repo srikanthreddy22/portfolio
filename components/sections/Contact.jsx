@@ -1,6 +1,7 @@
 "use client";
 
 import { useReveal } from "@/lib/useReveal";
+import { assetPath } from "@/lib/assetPath";
 import { profile } from "@/lib/content";
 import common from "./common.module.css";
 import styles from "./Contact.module.css";
@@ -54,7 +55,7 @@ export default function Contact() {
             </li>
             <li>
               {/* TODO: Add Srikanth_Reddy_Resume.pdf to the public directory. */}
-              <a href="/Srikanth_Reddy_Resume.pdf">Résumé</a>
+              <a href={assetPath("/Srikanth_Reddy_Resume.pdf")}>Résumé</a>
             </li>
           </ul>
         </div>
